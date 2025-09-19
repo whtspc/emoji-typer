@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji Typer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="game-screen" id="gameScreen">
+            <header>
+                <h1>Emoji Typer</h1>
+                <div class="progress">
+                    <span id="currentRound">1</span> / 10
+                </div>
+            </header>
+            
+            <div class="emoji-display">
+                <div class="emoji" id="currentEmoji">🎮</div>
+            </div>
+            
+            <div class="input-section">
+                <input type="text" id="emojiInput" placeholder="Type the emoji here..." autocomplete="off" spellcheck="false">
+                <div class="timer" id="timer">0.00s</div>
+            </div>
+            
+            <div class="instructions">
+                <p>Type the emoji as fast as you can!</p>
+            </div>
+        </div>
+        
+        <div class="results-screen" id="resultsScreen" style="display: none;">
+            <header>
+                <h1>Results</h1>
+            </header>
+            
+            <div class="results-content">
+                <div class="score-display">
+                    <div class="total-time">
+                        <h2>Total Time</h2>
+                        <div class="time-value" id="totalTime">0.00s</div>
+                    </div>
+                    <div class="average-time">
+                        <h2>Average Time</h2>
+                        <div class="time-value" id="averageTime">0.00s</div>
+                    </div>
+                </div>
+                
+                <div class="individual-times" id="individualTimes">
+                    <!-- Individual times will be populated here -->
+                </div>
+                
+                <button class="play-again-btn" id="playAgainBtn">Play Again</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

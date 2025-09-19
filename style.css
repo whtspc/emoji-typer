@@ -1,0 +1,277 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.progress {
+    font-size: 1.1rem;
+    font-weight: 600;
+    opacity: 0.9;
+}
+
+.game-screen {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.emoji-display {
+    margin: 40px 0;
+}
+
+.emoji {
+    font-size: 8rem;
+    line-height: 1;
+    animation: bounce 0.6s ease-in-out;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-20px);
+    }
+    60% {
+        transform: translateY(-10px);
+    }
+}
+
+.input-section {
+    margin: 40px 0;
+}
+
+#emojiInput {
+    width: 100%;
+    max-width: 300px;
+    padding: 20px;
+    font-size: 1.5rem;
+    border: 3px solid #e0e0e0;
+    border-radius: 15px;
+    text-align: center;
+    outline: none;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+}
+
+#emojiInput:focus {
+    border-color: #ff6b6b;
+    box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.2);
+    background: white;
+}
+
+#emojiInput.correct {
+    border-color: #4ecdc4;
+    background: #e8f8f5;
+}
+
+#emojiInput.incorrect {
+    border-color: #ff6b6b;
+    background: #ffeaea;
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.timer {
+    margin-top: 20px;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ff6b6b;
+}
+
+.instructions {
+    color: #666;
+    font-size: 1.1rem;
+    margin-top: 30px;
+}
+
+.results-screen {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.results-content {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.score-display {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.total-time, .average-time {
+    background: linear-gradient(135deg, #4ecdc4, #44a08d);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.total-time h2, .average-time h2 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    opacity: 0.9;
+}
+
+.time-value {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.individual-times {
+    margin: 30px 0;
+    text-align: left;
+}
+
+.individual-times h3 {
+    color: #333;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.time-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    margin: 5px 0;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border-left: 4px solid #4ecdc4;
+}
+
+.time-item .emoji {
+    font-size: 1.5rem;
+}
+
+.time-item .time {
+    font-weight: 600;
+    color: #333;
+}
+
+.play-again-btn {
+    width: 100%;
+    padding: 20px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 30px;
+}
+
+.play-again-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+}
+
+.play-again-btn:active {
+    transform: translateY(0);
+}
+
+/* Mobile optimizations */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        border-radius: 15px;
+    }
+    
+    header {
+        padding: 15px;
+    }
+    
+    header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .game-screen {
+        padding: 30px 15px;
+    }
+    
+    .emoji {
+        font-size: 6rem;
+    }
+    
+    #emojiInput {
+        font-size: 1.2rem;
+        padding: 15px;
+    }
+    
+    .timer {
+        font-size: 1.5rem;
+    }
+    
+    .score-display {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .time-value {
+        font-size: 1.5rem;
+    }
+}
+
+/* Landscape mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+    .emoji {
+        font-size: 4rem;
+    }
+    
+    .game-screen {
+        padding: 20px 15px;
+    }
+    
+    .emoji-display {
+        margin: 20px 0;
+    }
+    
+    .input-section {
+        margin: 20px 0;
+    }
+}
